@@ -74,7 +74,7 @@ function plot(){
  $('#guide').setAttribute('d','M'+x(index)+' 5V'+base)
  }
  el.onpointermove=el.onpointerdown=e=>show(Math.round((e.clientX-el.getBoundingClientRect().left-l)/(end-l)*(values.length-1)))
- el.onfocus=()=>{if(el.matches(':focus-visible'))show(index)};el.onblur=el.onpointerleave=()=>{el.querySelector('.tooltip').hidden=true;$('#guide').removeAttribute('d')}
+ el.onfocus=()=>{if(el.matches(':focus-visible'))show(index)};el.onpointerleave=e=>{if(e.pointerType==='mouse')el.onblur()};el.onblur=()=>{el.querySelector('.tooltip').hidden=true;$('#guide').removeAttribute('d')}
  el.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1))}}
 }
 function rank(){
@@ -119,9 +119,11 @@ $('#download').onclick=()=>{
  const data=['aplikasi,bulan,sentimen,topik,topik_kedua,jumlah',...rows.map(([b,m,s,t,u,n])=>[brands[b],'2025-'+String(m+1).padStart(2,'0'),names[s],topics[t],topics[u]||'',n].join(','))]
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+data.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='SUARA-2025.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-addEventListener('resize',()=>{wave();plot()})
+let oldWidth=innerWidth;addEventListener('resize',()=>{wave();if(innerWidth!==oldWidth){oldWidth=innerWidth;plot()}});document.addEventListener('pointerdown',e=>{if(!e.target.closest('#plot'))document.querySelector('#plot').onblur()})
 addEventListener('scroll',()=>{
  const links=$$('nav a'),at=innerHeight+scrollY>=document.body.scrollHeight-3?2:$('#bandingkan').getBoundingClientRect().top<160?2:$('#topik').getBoundingClientRect().top<160?1:0
  links.forEach((x,i)=>x.classList.toggle('on',i===at))
 },{passive:true})
 draw()
+
+
