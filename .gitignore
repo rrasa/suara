@@ -1,0 +1,8 @@
+*.csv
+*.npy
+*.tsv
+info.json
+*.txt
+*.zip
+*.png
+__pycache__/
