@@ -1,6 +1,6 @@
 # SUARA
 
-[**Buka dashboard**](https://suara-rrasa.vercel.app/)
+[**Buka dashboard**](https://suara-rrasa.vercel.app/) · [**Notebook Kaggle**](https://www.kaggle.com/code/rasyasamrid/suara-did-negative-feedback-actually-fall) · [Lihat kode analisis](suara.ipynb)
 
 ![Dashboard SUARA](preview.png)
 
@@ -43,4 +43,5 @@ Hanya publikasikan folder site. Jangan bagikan CSV mentah. Folder kerja berisi d
 Regresi logistik dengan TF-IDF kata dan karakter dilatih pada SmSA dan sampel tambahan sebelum 2025 yang berlabel perkiraan dari rating. Macro-F1 0,8305 pada validasi SmSA. Optimisasi mencapai batas 250 iterasi. Evaluasi berlabel manusia pada domain aplikasi perlu dilakukan sebelum menggunakan hasil untuk keputusan bisnis. Hasil mewakili sampel ulasan. Deret waktu bisa terdampak cara pengambilan sampel. Bahasa individu dan lokasi pengulas tidak diverifikasi. Klasifikasi sentimen tidak memakai rating 2025.
 
 NMF menemukan 12 komponen. Komponen digabung berdasarkan kata teratas menjadi 7 topik, satu komponen generik dikesampingkan. Tema kedua diikutkan jika bobot minimal 35% dari bobot tertinggi. Topik adalah perkiraan yang perlu diperiksa bersama konteks. Sebanyak 61.623 ulasan tanpa bobot tema masuk Lainnya. Perubahan terbesar merupakan selisih deskriptif bulanan, tanpa uji signifikansi atau klaim penyebab.
+
 
